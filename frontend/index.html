@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>科灵短剧 Agent — 调试台</title>
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body>
+  <header class="header">
+    <h1>科灵短剧 Agent 调试台</h1>
+    <p class="subtitle">本地 api-proxy → AgentCore Runtime → S3 进度</p>
+  </header>
+
+  <main class="layout">
+    <section class="card" id="panel-health">
+      <h2>连接状态</h2>
+      <div id="health-info" class="health-info">检测中...</div>
+      <button type="button" id="btn-refresh-health">刷新状态</button>
+    </section>
+
+    <section class="card">
+      <h2>提交任务</h2>
+
+      <div class="tabs" role="tablist">
+        <button type="button" class="tab active" data-tab="simple" role="tab" aria-selected="true">简洁输入</button>
+        <button type="button" class="tab" data-tab="raw" role="tab" aria-selected="false">原始 JSON</button>
+      </div>
+
+      <!-- 简洁输入：单章节，JS 组装 JSON -->
+      <div id="panel-simple" class="tab-panel active" role="tabpanel">
+        <p class="hint panel-desc">固定单章节短片。填写剧本与参数后，由前端自动组装为 Runtime 请求 JSON。</p>
+
+        <label>
+          任务 ID（可选，留空自动生成）
+          <input type="text" id="simple-task-id" placeholder="short-film-test-001" />
+        </label>
+
+        <label>
+          剧本 / 故事 premise
+          <textarea id="simple-premise" rows="8" placeholder="用自然语言描述短片故事、场景与对白..."></textarea>
+        </label>
+
+        <div class="form-grid">
+          <label>
+            目标时长（秒）
+            <input type="number" id="simple-duration" min="5" max="600" value="30" />
+          </label>
+          <label>
+            宽高比
+            <select id="simple-aspect">
+              <option value="9:16" selected>9:16 竖屏</option>
+              <option value="16:9">16:9 横屏</option>
+              <option value="1:1">1:1 方形</option>
+            </select>
+          </label>
+          <label>
+            每章场景数
+            <input type="number" id="simple-scenes" min="1" max="20" value="1" />
+          </label>
+          <label>
+            对白模式
+            <select id="simple-dialogue">
+              <option value="sparse_dialogue" selected>sparse_dialogue 稀疏对白</option>
+              <option value="no_dialogue">no_dialogue 无对白</option>
+              <option value="normal">normal 正常对白</option>
+            </select>
+          </label>
+        </div>
+
+        <details class="json-preview">
+          <summary>预览将提交的 JSON</summary>
+          <pre id="simple-json-preview" class="raw-json"></pre>
+        </details>
+      </div>
+
+      <!-- 原始 JSON：完整控制，可多章节 -->
+      <div id="panel-raw" class="tab-panel" role="tabpanel" hidden>
+        <p class="hint panel-desc">直接编辑完整请求 JSON。可自行设置多章节、多场景等高级参数。</p>
+        <label>
+          Runtime Payload（JSON）
+          <textarea id="input-raw-json" class="json-input" rows="16" spellcheck="false"></textarea>
+        </label>
+        <div class="actions inline-actions">
+          <button type="button" id="btn-format-json">格式化 JSON</button>
+          <button type="button" id="btn-reset-sample">恢复示例</button>
+        </div>
+      </div>
+
+      <div class="actions submit-actions">
+        <button type="button" id="btn-submit" class="primary">提交到 Runtime</button>
+        <button type="button" id="btn-stop-poll" disabled>停止轮询</button>
+      </div>
+      <p id="submit-msg" class="hint"></p>
+    </section>
+
+    <section class="card">
+      <h2>任务进度 <span id="task-id-label" class="badge"></span></h2>
+      <div id="progress-bar" class="progress-bar"><div id="progress-fill"></div></div>
+      <dl id="progress-meta" class="meta-grid"></dl>
+    </section>
+
+    <section class="card">
+      <h2>章节</h2>
+      <div id="chapters-list" class="list-placeholder">暂无数据</div>
+    </section>
+
+    <section class="card">
+      <h2>分镜与生成资产</h2>
+      <div id="shots-gallery" class="gallery-placeholder">暂无数据</div>
+    </section>
+
+    <section class="card">
+      <h2>步骤日志</h2>
+      <ol id="steps-log" class="steps-log"></ol>
+    </section>
+
+    <section class="card">
+      <h2>原始 status.json</h2>
+      <pre id="raw-json" class="raw-json">{}</pre>
+    </section>
+  </main>
+
+  <script src="/static/js/app.js"></script>
+</body>
+</html>

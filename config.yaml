@@ -1,0 +1,20 @@
+# Keling Drama Agent — 本地调试 Web 配置
+# 部署 agentcore 后，从 keling-drama-agent-agentcore/.env 复制 ARN 和 Bucket 填到下面
+
+aws:
+  region: us-east-1
+  # 必填：AgentCore Runtime ARN（deploy.py 写入 AGENT_RUNTIME_ARN）
+  agent_runtime_arn: ""
+  # 必填：S3 桶名（与 agentcore 项目一致）
+  s3_bucket: ""
+
+server:
+  host: 127.0.0.1
+  port: 8080
+
+# 任务状态在 S3 中的前缀（与 agentcore config.yaml storage.status_prefix 一致）
+storage:
+  status_prefix: tasks/
+
+# presigned URL 有效期（秒）
+presign_expires: 3600
